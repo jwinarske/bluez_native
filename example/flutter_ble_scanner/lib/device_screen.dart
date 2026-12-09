@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:bluez_native/bluez_native.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'characteristic_screen.dart';
 
@@ -50,9 +50,8 @@ class _DeviceScreenState extends State<DeviceScreen> {
       await widget.device.waitForServicesResolved();
     } on Exception catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Connection failed: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Connection failed: $e')));
       }
     }
     if (mounted) setState(() => _busy = false);
@@ -68,15 +67,13 @@ class _DeviceScreenState extends State<DeviceScreen> {
       await widget.device.pair();
       // pair() completes while still connected — just update UI.
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Pairing successful')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Pairing successful')));
       }
     } on Exception catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Pairing failed: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Pairing failed: $e')));
       }
     }
     if (mounted) setState(() => _busy = false);

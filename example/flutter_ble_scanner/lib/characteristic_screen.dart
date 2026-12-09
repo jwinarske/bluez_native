@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:bluez_native/bluez_native.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CharacteristicScreen extends StatefulWidget {
   final BlueZGattCharacteristic characteristic;
@@ -25,9 +25,8 @@ class _CharacteristicScreenState extends State<CharacteristicScreen> {
       setState(() => _lastValue = value);
     } on BlueZOperationException catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Read failed: ${e.message}')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Read failed: ${e.message}')));
       }
     }
   }
