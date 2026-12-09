@@ -1,3 +1,12 @@
+## Unreleased
+
+- Fix an abort at process exit when a `BlueZClient` was still open. The
+  client's event-loop thread was only joined by `close()`; exiting without
+  it destroyed the thread while it was still joinable, which is
+  `std::terminate`. Closing a Flutter app's window was enough to hit it.
+  The client context now leaves and joins its own event loop whenever it is
+  destroyed.
+
 ## 0.3.4
 
 - Build the bundled sdbus-c++ as a shared library and link it dynamically.

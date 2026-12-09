@@ -56,6 +56,40 @@ struct BridgeContext {
   std::unique_ptr<PairingAgent> agent;
   Dart_Port_DL events_port{};
   std::thread event_loop;
+
+  BridgeContext() = default;
+  BridgeContext(const BridgeContext&) = delete;
+  BridgeContext& operator=(const BridgeContext&) = delete;
+  BridgeContext(BridgeContext&&) = delete;
+  BridgeContext& operator=(BridgeContext&&) = delete;
+
+  // A context can die without bluez_client_destroy having run: a process
+  // that exits with a client still open tears the registry down from the
+  // exit handlers, and a joinable std::thread destroyed there is
+  // std::terminate. Closing a Flutter app's window before
+  // BlueZClient.close() was enough to abort the process on the way out.
+  ~BridgeContext() { stop_event_loop(); }
+
+  /// Leaves the event loop and joins its thread. Safe to call more than once.
+  void stop_event_loop() noexcept {
+    if (!event_loop.joinable()) {
+      return;
+    }
+    try {
+      conn->leaveEventLoop();
+    } catch (const std::exception& e) {
+      fprintf(stderr, "bluez: leaving the event loop: %s\n", e.what());
+    }
+    // No callback holds a reference to the context, so the loop thread never
+    // drops the last one. Should that change, joining from the loop thread
+    // throws resource_deadlock_would_occur -- std::terminate here -- so
+    // detach instead.
+    if (event_loop.get_id() == std::this_thread::get_id()) {
+      event_loop.detach();
+    } else {
+      event_loop.join();
+    }
+  }
 };
 
 namespace {
@@ -236,14 +270,7 @@ void bluez_client_destroy(void* handle) {
   // notices, and that thread takes no part in the registry -- holding the
   // lock across it would serialize every other client's calls behind this
   // one shutting down.
-  try {
-    ctx->conn->leaveEventLoop();
-    if (ctx->event_loop.joinable()) {
-      ctx->event_loop.join();
-    }
-  } catch (const std::exception& e) {
-    fprintf(stderr, "bluez_client_destroy: %s\n", e.what());
-  }
+  ctx->stop_event_loop();
   // The context dies here unless a call is still in flight against it, in
   // which case it dies when that call returns.
 }
