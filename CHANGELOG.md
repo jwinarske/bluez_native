@@ -1,4 +1,4 @@
-## Unreleased
+## 0.3.5
 
 - Fix an abort at process exit when a `BlueZClient` was still open. The
   client's event-loop thread was only joined by `close()`; exiting without
