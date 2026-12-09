@@ -2,14 +2,15 @@ name: flutter_ble_scanner
 description: Flutter BLE scanner example using bluez_native.
 
 environment:
-  sdk: ^3.10.0
-  flutter: ">=3.35.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
   bluez_native:
     path: ../..
+  material_ui: ^1.13.0
 
 dev_dependencies:
   flutter_test:

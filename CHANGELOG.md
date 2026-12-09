@@ -6,6 +6,9 @@
   `std::terminate`. Closing a Flutter app's window was enough to hit it.
   The client context now leaves and joins its own event loop whenever it is
   destroyed.
+- The Flutter example uses `package:material_ui`, which replaces
+  `package:flutter/material.dart` from Flutter 3.47. It now needs Flutter
+  3.47 or later; the package itself is unchanged.
 
 ## 0.3.4
 

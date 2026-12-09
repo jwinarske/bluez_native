@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:bluez_native/bluez_native.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'device_screen.dart';
 import 'pairing_dialog.dart';

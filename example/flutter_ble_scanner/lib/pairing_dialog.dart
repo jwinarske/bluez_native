@@ -1,5 +1,5 @@
 import 'package:bluez_native/bluez_native.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Show the appropriate pairing dialog for an agent request.
 void showPairingDialog(
@@ -66,10 +66,8 @@ void _showConfirmDialog(
           const SizedBox(height: 16),
           Text(
             passkey,
-            style: Theme.of(ctx).textTheme.headlineLarge?.copyWith(
-              fontFamily: 'monospace',
-              letterSpacing: 8,
-            ),
+            style: Theme.of(ctx).textTheme.headlineLarge
+                ?.copyWith(fontFamily: 'monospace', letterSpacing: 8),
           ),
           const SizedBox(height: 8),
           const Text('Does this passkey match the device?'),
@@ -297,10 +295,8 @@ void _showDisplayDialog(
           const SizedBox(height: 16),
           Text(
             value,
-            style: Theme.of(ctx).textTheme.headlineLarge?.copyWith(
-              fontFamily: 'monospace',
-              letterSpacing: 8,
-            ),
+            style: Theme.of(ctx).textTheme.headlineLarge
+                ?.copyWith(fontFamily: 'monospace', letterSpacing: 8),
           ),
           const SizedBox(height: 8),
           const Text('Enter this on the remote device.'),
