@@ -22,7 +22,17 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         with: { sdk: stable }
       - run: dart pub get
-      - run: dart format --set-exit-if-changed lib/ test/ example/
+      - run: dart format --set-exit-if-changed lib/ test/ example/*.dart
+      # The Flutter example is its own package but has no package config here
+      # (no Flutter SDK, so no pub get), so dart format would fall back to the
+      # root's config and format it at the root's language version. Pass the
+      # example's own, from its pubspec, so CI agrees with a local format.
+      - name: dart format example/flutter_ble_scanner/
+        run: |
+          dir=example/flutter_ble_scanner
+          ver=$(sed -n 's/^  sdk: *\^\([0-9]*\.[0-9]*\).*/\1/p' "$dir/pubspec.yaml")
+          test -n "$ver"
+          dart format --set-exit-if-changed --language-version="$ver" "$dir"
 
   # ── Static analysis + pub points dry-run ─────────────────────────────────
   analyze:
